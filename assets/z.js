@@ -1,11 +1,10 @@
-/* ZeroMountain personal page — gallery filter, shared lightbox, nav spy
-   No dependencies. Degrades to a fully readable static page without JS. */
+/* ZeroMountain personal pages — shared lightbox for the摄影 and 自设 galleries.
+   No dependencies; the pages remain readable without JavaScript. */
 (function () {
   "use strict";
 
   var data = window.Z_DATA || { photos: [], persona: [] };
-  var photos = data.photos || [];
-  var persona = data.persona || [];
+  var sets = { photo: data.photos || [], persona: data.persona || [] };
 
   function toArray(list) {
     return Array.prototype.slice.call(list);
@@ -15,46 +14,10 @@
     return n < 10 ? "0" + n : String(n);
   }
 
-  /* ---------------------------------------------------------------------
-     1. Photography filter tabs
-     --------------------------------------------------------------------- */
-  var filterButtons = toArray(document.querySelectorAll(".z-filter"));
-  var photoButtons = toArray(document.querySelectorAll(".z-photo"));
-  var photoStatus = document.getElementById("photoStatus");
-
-  function applyFilter(key, label) {
-    var shown = 0;
-    photoButtons.forEach(function (button) {
-      var visible = key === "all" || button.getAttribute("data-cat") === key;
-      button.hidden = !visible;
-      if (visible) shown += 1;
-    });
-    filterButtons.forEach(function (button) {
-      var active = button.getAttribute("data-filter") === key;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-    if (photoStatus) {
-      photoStatus.textContent = key === "all"
-        ? "已显示全部 " + shown + " 张照片"
-        : "已筛选「" + label + "」，共 " + shown + " 张照片";
-    }
-  }
-
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      applyFilter(button.getAttribute("data-filter") || "all", button.childNodes[0].textContent.trim());
-    });
-  });
-
-  /* ---------------------------------------------------------------------
-     2. Shared lightbox for both the photography and persona galleries
-     --------------------------------------------------------------------- */
   var lightbox = document.getElementById("lightbox");
+
   if (lightbox) {
     var lightboxImage = document.getElementById("lightboxImage");
-    var lightboxTitle = document.getElementById("lightboxTitle");
-    var lightboxMeta = document.getElementById("lightboxMeta");
     var lightboxCount = document.getElementById("lightboxCount");
     var lightboxKicker = document.getElementById("lightboxKicker");
     var lightboxClose = document.getElementById("lightboxClose");
@@ -67,8 +30,6 @@
     var currentIndex = 0;
     var lastFocused = null;
 
-    var sets = { photo: photos, persona: persona };
-
     function renderLightbox(kind, index) {
       var items = sets[kind] || [];
       if (!items.length) return;
@@ -77,15 +38,7 @@
       var item = items[currentIndex];
       lightboxImage.src = item.large;
       lightboxImage.alt = item.alt || "";
-      if (kind === "photo") {
-        lightboxKicker.textContent = "FIELD NOTES / 摄影集";
-        lightboxTitle.textContent = "《" + item.title + "》";
-        lightboxMeta.textContent = item.cat + (item.date ? " · " + item.date : "");
-      } else {
-        lightboxKicker.textContent = "THE OTHER ME / 自设影像";
-        lightboxTitle.textContent = item.title;
-        lightboxMeta.textContent = (currentIndex < 2 ? "设定图" : "自设影像") + " · " + item.id + " / " + pad2(items.length);
-      }
+      lightboxKicker.textContent = kind === "photo" ? "摄影" : "自设";
       lightboxCount.textContent = pad2(currentIndex + 1) + " / " + pad2(items.length);
       var prev = items[(currentIndex - 1 + items.length) % items.length];
       var next = items[(currentIndex + 1) % items.length];
@@ -124,7 +77,7 @@
       renderLightbox(currentKind, currentIndex + delta);
     }
 
-    photoButtons.forEach(function (button) {
+    toArray(document.querySelectorAll("[data-photo]")).forEach(function (button) {
       button.addEventListener("click", function () {
         openLightbox("photo", parseInt(button.getAttribute("data-photo"), 10) || 0, button);
       });
@@ -172,39 +125,5 @@
         }
       }
     });
-  }
-
-  /* ---------------------------------------------------------------------
-     3. Desktop nav: highlight the section currently in view
-     --------------------------------------------------------------------- */
-  var navLinks = toArray(document.querySelectorAll(".desktop-nav .nav-link"));
-  var sectionIds = ["about", "photography", "persona"];
-  var navSections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-
-  if (navLinks.length && navSections.length) {
-    var spyTicking = false;
-
-    function updateNavSpy() {
-      spyTicking = false;
-      var marker = window.innerHeight * 0.45;
-      var activeId = "";
-      navSections.forEach(function (section) {
-        var rect = section.getBoundingClientRect();
-        if (rect.top <= marker && rect.bottom > marker) activeId = section.id;
-      });
-      navLinks.forEach(function (link) {
-        link.classList.toggle("is-active", link.getAttribute("href") === "#" + activeId);
-      });
-    }
-
-    function requestNavSpy() {
-      if (spyTicking) return;
-      spyTicking = true;
-      window.requestAnimationFrame(updateNavSpy);
-    }
-
-    window.addEventListener("scroll", requestNavSpy, { passive: true });
-    window.addEventListener("resize", requestNavSpy);
-    updateNavSpy();
   }
 })();
