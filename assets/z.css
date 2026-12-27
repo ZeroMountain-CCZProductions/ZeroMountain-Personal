@@ -138,8 +138,15 @@ body.page-z {
   padding: clamp(88px, 9.5vw, 142px) 0 clamp(86px, 9.5vw, 144px);
 }
 
+.z-bio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
 .z-bio-title {
-  margin: 0 0 clamp(20px, 2.4vw, 36px);
+  margin: 0;
   color: #10120c;
   font-family: var(--font-serif);
   font-size: clamp(4rem, 8vw, 8rem);
@@ -148,38 +155,157 @@ body.page-z {
   letter-spacing: -0.045em;
 }
 
-.z-bio-quote {
+.z-bio-avatar {
   margin: 0;
-  color: #12140f;
-  font-family: var(--font-serif);
-  font-size: clamp(2.05rem, 4.9vw, 4.9rem);
-  font-weight: 700;
-  line-height: 1.38;
-  letter-spacing: -0.035em;
+  width: clamp(130px, 15vw, 220px);
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(148, 80, 20, 0.35);
+  border-radius: 50%;
+  background: #e8dcc0;
+  box-shadow: 0 0 0 12px rgba(148, 80, 20, 0.05);
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
-.z-bio-quote span {
-  color: var(--amber-deep);
+.z-bio-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.z-bio-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 32px;
-  margin-top: clamp(44px, 5.4vw, 78px);
-  padding-top: 22px;
+.z-bio-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 0.28fr) minmax(0, 0.72fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin-top: clamp(30px, 4vw, 56px);
+  padding-top: clamp(22px, 2.7vw, 36px);
   border-top: 1px solid rgba(17, 18, 15, 0.22);
 }
 
-.z-bio-likes {
+.z-bio-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.z-bio-born {
   margin: 0;
-  color: #1b1e16;
-  font-size: clamp(1.05rem, 1.3vw, 1.32rem);
+  color: #12140f;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.55vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+.z-bio-facts {
+  margin: 0;
+}
+
+.z-bio-facts > div {
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(17, 18, 15, 0.14);
+}
+
+.z-bio-facts > div:first-child {
+  padding-top: 0;
+}
+
+.z-bio-facts > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.z-bio-facts dt {
+  color: #686a60;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: 0.07em;
+}
+
+.z-bio-facts dd {
+  margin: 0;
+  color: #191c14;
+  font-size: clamp(1.02rem, 1.24vw, 1.24rem);
   font-weight: 600;
-  line-height: 1.75;
+  line-height: 1.78;
+  letter-spacing: 0.005em;
+}
+
+.z-quotes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(28px, 6vw, 100px);
+  row-gap: clamp(34px, 4.5vw, 70px);
+  align-items: center;
+  margin-top: clamp(64px, 7.5vw, 116px);
+  padding-top: clamp(40px, 5vw, 76px);
+  border-top: 1px solid rgba(17, 18, 15, 0.22);
+}
+
+.z-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.z-quote-motto {
+  justify-self: start;
+  color: #12140f;
+  font-size: clamp(2.1rem, 3.2vw, 3.2rem);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+.z-quote-stairs {
+  justify-self: end;
+  color: #454a3f;
+  font-size: clamp(0.97rem, 1.3vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.95;
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+
+.z-quote-core {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: #12140f;
+  font-size: clamp(2.05rem, 4.9vw, 4.9rem);
+  line-height: 1.38;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.z-quote-core span {
+  color: var(--amber-deep);
+}
+
+.z-quote-sea {
+  justify-self: start;
+  color: #12140f;
+  font-size: clamp(1.65rem, 2.65vw, 2.65rem);
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+
+.z-quote-stray {
+  justify-self: end;
+  color: #343b30;
+  font-size: clamp(1.25rem, 1.8vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.65;
   letter-spacing: 0.01em;
+  text-align: right;
 }
 
 .z-bio-link {
@@ -606,8 +732,56 @@ body.page-z {
     font-size: clamp(3.7rem, 14vw, 5.4rem);
   }
 
-  .z-bio-quote {
-    font-size: clamp(2.05rem, 8.8vw, 4rem);
+  .z-bio-avatar {
+    width: clamp(112px, 21vw, 180px);
+  }
+
+  .z-bio-profile {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .z-bio-aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+
+  .z-quotes {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+    align-items: start;
+  }
+
+  .z-quote-motto {
+    font-size: clamp(2rem, 8vw, 3.2rem);
+  }
+
+  .z-quote-stairs {
+    justify-self: start;
+    font-size: 1.02rem;
+    line-height: 1.9;
+    text-align: left;
+  }
+
+  .z-quote-core {
+    justify-self: start;
+    font-size: clamp(2.05rem, 8.65vw, 4rem);
+    line-height: 1.42;
+    text-align: left;
+  }
+
+  .z-quote-sea {
+    justify-self: start;
+    font-size: clamp(1.8rem, 7.2vw, 2.7rem);
+  }
+
+  .z-quote-stray {
+    justify-self: start;
+    font-size: clamp(1.25rem, 5vw, 1.7rem);
+    text-align: left;
   }
 
   .z-photos-title {
@@ -626,15 +800,13 @@ body.page-z {
     columns: 1;
   }
 
-  .z-bio-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
+  .z-bio-facts > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
-  .z-bio-likes {
-    font-size: 1.02rem;
-    line-height: 1.8;
+  .z-bio-facts dt {
+    line-height: 1.5;
   }
 
   .z-plate-btn,
@@ -656,13 +828,9 @@ body.page-z {
     padding: 76px 0 82px;
   }
 
-  .z-bio-title {
-    margin-bottom: 20px;
-  }
-
-  .z-bio-quote {
-    font-size: clamp(1.95rem, 8.65vw, 3rem);
-    line-height: 1.45;
+  .z-quotes {
+    margin-top: 54px;
+    padding-top: 40px;
   }
 
   .z-next-title {
