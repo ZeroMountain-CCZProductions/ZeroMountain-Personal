@@ -155,26 +155,19 @@
 
     <!-- 自设 -->
     <section class="z-persona" id="persona" aria-labelledby="personaTitle">
-      <div class="z-vrm" id="zVrm" data-action="0">
-        <div class="z-vrm-sticky">
-          <div class="wrap z-vrm-inner">
-            <h2 class="z-persona-title z-vrm-title reveal" id="personaTitle">自设</h2>
-            <div class="z-vrm-stage">
-              <picture class="z-vrm-poster">
-                <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/vrm-poster-mobile.webp">
-                <img id="zVrmPoster" src="assets/images/vrm-poster.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
-              </picture>
-              <canvas class="z-vrm-canvas" id="zVrmCanvas" width="1200" height="900" role="img" aria-label="ZeroMountain 的 3D 自设模型，随着页面向下滚动，依次静候、挥手、扶帽、鞠躬。"></canvas>
-            </div>
-            <div class="z-vrm-hud" aria-hidden="true">
-              <span class="z-vrm-count"><b id="zVrmIndex">01</b><span>/ 04</span></span>
-              <span class="z-vrm-dots"><i class="is-active"></i><i></i><i></i><i></i></span>
-              <span class="z-vrm-scroll">SCROLL <span aria-hidden="true">↓</span></span>
-            </div>
-            <div class="z-vrm-loader" id="zVrmLoader" aria-hidden="true">
-              <span class="z-vrm-loader-label">LOADING <b id="zVrmPercent">0</b>%</span>
-              <span class="z-vrm-loader-track"><i id="zVrmLoadBar"></i></span>
-            </div>
+      <div class="z-self z-light">
+        <div class="wrap z-self-inner">
+          <h2 class="z-persona-title z-self-title reveal" id="personaTitle">自设</h2>
+          <div class="z-self-cast">
+            <figure class="z-self-fig z-self-front reveal">
+              <img src="assets/images/cuts/cut-front.webp" width="625" height="1000" alt="自设的正面站姿：白发、黑色宽檐帽、米色围巾与黑金大衣。" loading="lazy" decoding="async">
+            </figure>
+            <figure class="z-self-fig z-self-face reveal" style="--delay:80ms">
+              <img src="assets/images/cuts/cut-face.webp" width="1100" height="867" alt="自设抬起手遮住脸的近景。" loading="lazy" decoding="async">
+            </figure>
+            <figure class="z-self-fig z-self-point reveal" style="--delay:160ms">
+              <img src="assets/images/cuts/cut-point.webp" width="827" height="1000" alt="自设抬手指向右侧的半身像。" loading="lazy" decoding="async">
+            </figure>
           </div>
         </div>
       </div>
