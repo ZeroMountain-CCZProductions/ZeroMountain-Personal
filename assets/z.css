@@ -575,6 +575,12 @@ html:not(.js) .z-quote-progress {
   transition: color 0.3s var(--ease);
 }
 
+.z-next-title-latin {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
 .z-next-arrow {
   color: var(--amber);
   font-family: var(--font-mono);
@@ -1100,5 +1106,81 @@ html:not(.js) .z-quote-progress {
   .z-next:hover .z-next-arrow,
   .z-next:focus-visible .z-next-arrow {
     transform: none;
+  }
+}
+
+/* Personal 404 */
+.z-error {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 60px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(800px 560px at 82% 32%, rgba(230, 161, 75, 0.12), transparent 68%),
+    #080a07;
+}
+
+.z-error-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.z-error-brand {
+  display: inline-block;
+  margin-bottom: clamp(30px, 5vw, 60px);
+}
+
+.z-error-brand img {
+  display: block;
+  width: auto;
+  height: 86px;
+  margin-left: -8px;
+}
+
+.z-error-code {
+  margin: 0;
+  color: var(--amber);
+  font-family: var(--font-sans);
+  font-size: clamp(8rem, 26vw, 24rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+
+.z-error-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.z-error-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(243, 238, 226, 0.25);
+  color: var(--bone-bright);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    gap 0.3s var(--ease),
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.z-error-links a:hover {
+  gap: 18px;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+@media (max-width: 560px) {
+  .z-error-brand img {
+    height: 64px;
   }
 }

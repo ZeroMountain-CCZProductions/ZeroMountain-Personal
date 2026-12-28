@@ -14,6 +14,37 @@
     return n < 10 ? "0" + n : String(n);
   }
 
+  function addSwipe(el, onSwipe) {
+    if (!el) return;
+    var startX = 0;
+    var startY = 0;
+    var tracking = false;
+
+    el.addEventListener("touchstart", function (event) {
+      if (event.touches.length !== 1) {
+        tracking = false;
+        return;
+      }
+      tracking = true;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+
+    el.addEventListener("touchend", function (event) {
+      if (!tracking || !event.changedTouches.length) return;
+      tracking = false;
+      var dx = event.changedTouches[0].clientX - startX;
+      var dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        onSwipe(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    el.addEventListener("touchcancel", function () {
+      tracking = false;
+    }, { passive: true });
+  }
+
   var lightbox = document.getElementById("lightbox");
 
   if (lightbox) {
@@ -96,6 +127,9 @@
     if (lightboxStage) {
       lightboxStage.addEventListener("click", function (event) {
         if (event.target === lightboxStage) closeLightbox();
+      });
+      addSwipe(lightboxStage, function (direction) {
+        stepLightbox(direction);
       });
     }
 
@@ -212,6 +246,11 @@
           quoteTabs[next].focus();
         }
       });
+    });
+
+    var quoteStage = quoteRotator.querySelector(".z-quote-stage");
+    addSwipe(quoteStage, function (direction) {
+      quoteGo(quoteIndex + direction);
     });
 
     if (quotePause) {
