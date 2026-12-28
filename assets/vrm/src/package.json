@@ -1,0 +1,16 @@
+{
+  "name": "zeromountain-vrm-stage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild vrm-entry.js --bundle --format=iife --minify --target=es2020 --legal-comments=none --outfile=../../z-vrm-viewer.js"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "3.7.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

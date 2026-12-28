@@ -279,4 +279,40 @@
     quoteUpdatePauseUi();
     quoteGo(0);
   }
+
+  /* ---------------------------------------------------------------------
+     4. 自设 · 3D 模型按需加载（接近「自设」时才下载 three-vrm 与模型）
+     --------------------------------------------------------------------- */
+  var vrmRoot = document.getElementById("zVrm");
+
+  if (vrmRoot) {
+    var vrmScriptStarted = false;
+    var startVrmViewer = function () {
+      if (vrmScriptStarted) return;
+      vrmScriptStarted = true;
+      var script = document.createElement("script");
+      script.src = "assets/z-vrm-viewer.js";
+      script.async = true;
+      script.onerror = function () {
+        vrmRoot.classList.add("is-fallback");
+        var poster = document.getElementById("zVrmPoster");
+        if (poster) poster.alt = "ZeroMountain 的自设 3D 模型";
+      };
+      document.body.appendChild(script);
+    };
+
+    if ("IntersectionObserver" in window) {
+      var vrmWatcher = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          vrmWatcher.disconnect();
+          startVrmViewer();
+        }
+      }, { rootMargin: "1000px 0px" });
+      vrmWatcher.observe(vrmRoot);
+    } else {
+      startVrmViewer();
+    }
+
+    window.setTimeout(startVrmViewer, 5000);
+  }
 })();

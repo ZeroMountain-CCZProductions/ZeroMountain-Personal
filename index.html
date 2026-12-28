@@ -155,8 +155,30 @@
 
     <!-- 自设 -->
     <section class="z-persona" id="persona" aria-labelledby="personaTitle">
-      <div class="wrap">
-        <h2 class="z-persona-title reveal" id="personaTitle">自设</h2>
+      <div class="z-vrm" id="zVrm" data-action="0">
+        <div class="z-vrm-sticky">
+          <div class="wrap z-vrm-inner">
+            <h2 class="z-persona-title z-vrm-title reveal" id="personaTitle">自设</h2>
+            <div class="z-vrm-stage">
+              <picture class="z-vrm-poster">
+                <source media="(max-aspect-ratio: 4/5)" srcset="assets/images/vrm-poster-mobile.webp">
+                <img id="zVrmPoster" src="assets/images/vrm-poster.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async">
+              </picture>
+              <canvas class="z-vrm-canvas" id="zVrmCanvas" width="1200" height="900" role="img" aria-label="ZeroMountain 的 3D 自设模型，随着页面向下滚动，依次静候、挥手、扶帽、鞠躬。"></canvas>
+            </div>
+            <div class="z-vrm-hud" aria-hidden="true">
+              <span class="z-vrm-count"><b id="zVrmIndex">01</b><span>/ 04</span></span>
+              <span class="z-vrm-dots"><i class="is-active"></i><i></i><i></i><i></i></span>
+              <span class="z-vrm-scroll">SCROLL <span aria-hidden="true">↓</span></span>
+            </div>
+            <div class="z-vrm-loader" id="zVrmLoader" aria-hidden="true">
+              <span class="z-vrm-loader-label">LOADING <b id="zVrmPercent">0</b>%</span>
+              <span class="z-vrm-loader-track"><i id="zVrmLoadBar"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap z-persona-gallery">
         <div class="z-plates">
           <button class="z-plate-btn reveal" type="button" data-persona="0" aria-haspopup="dialog" aria-label="放大查看自设影像 01：自设半身像：白色短发、黑色宽檐帽、米色围巾和黑金大衣，背景是暖金色同心圆。">
             <img src="assets/images/persona/persona-01-thumb.webp" srcset="assets/images/persona/persona-01-thumb.webp 720w, assets/images/persona/persona-01-large.webp 1600w" sizes="(max-width: 640px) 92vw, 46vw" width="720" height="720" alt="" loading="lazy" decoding="async">
