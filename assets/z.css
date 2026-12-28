@@ -913,6 +913,10 @@ html:not(.js) .z-quote-progress {
 }
 
 @media (max-width: 720px) {
+  .z-hero-media img {
+    object-position: 0% 48%;
+  }
+
   .z-hero-title {
     font-size: clamp(2.9rem, 12.9vw, 5.7rem);
   }
