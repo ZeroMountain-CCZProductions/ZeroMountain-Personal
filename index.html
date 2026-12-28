@@ -87,18 +87,49 @@
             <p class="z-bio-born">三月六日出生</p>
             <a class="z-bio-link" href="https://space.bilibili.com/225284503" target="_blank" rel="noopener noreferrer">B站 <span aria-hidden="true">↗</span></a>
           </div>
-          <dl class="z-bio-facts">
-            <div><dt>独立游戏</dt><dd>OneShot，OMORI，去月球三部曲<br>Margin of the Strange 预购者</dd></div>
-            <div><dt>音乐人</dt><dd>Mili，Boywithuke，AJR，塞壬唱片-MSR，万能青年旅店，MyGO!!!!!，TOGENASHI TOGEARI</dd></div>
-            <div><dt>主播</dt><dd>Neuro Sama，Evil Neuro</dd></div>
-          </dl>
+          <div class="z-bio-likes-group">
+            <h3 class="z-bio-likes-title">喜欢的东西：</h3>
+            <dl class="z-bio-facts">
+              <div><dt>独立游戏</dt><dd>OneShot，OMORI，去月球三部曲<br>Margin of the Strange 预购者</dd></div>
+              <div><dt>音乐人</dt><dd>Mili，Boywithuke，AJR，塞壬唱片-MSR，万能青年旅店，MyGO!!!!!，TOGENASHI TOGEARI</dd></div>
+              <div><dt>主播</dt><dd>Neuro Sama，Evil Neuro</dd></div>
+            </dl>
+          </div>
         </div>
-        <div class="z-quotes reveal">
-          <blockquote class="z-quote z-quote-motto">西郊有密林，<br>助君出重围。</blockquote>
-          <blockquote class="z-quote z-quote-stairs" lang="zh-Hant">以我之身軀為階梯<br>以我之身軀為樊籬<br>陌生與敵意 其中凝聚<br>千座山峰化水泥</blockquote>
-          <blockquote class="z-quote z-quote-core">莲瓣入水而不苦根茎，<br><span>勿执着。</span></blockquote>
-          <blockquote class="z-quote z-quote-sea" lang="zh-Hant">是誰來自山川湖海<br>卻囿於晝夜, 廚房與愛</blockquote>
-          <blockquote class="z-quote z-quote-stray" lang="ja">迷子でもいい、<br>迷子でも進め。</blockquote>
+        <div class="z-quotes z-quotes-rotator reveal" id="quoteRotator" role="region" aria-roledescription="轮播" aria-label="五段引文" data-active="0">
+          <div class="z-quote-stage">
+            <div class="z-quote-slide is-active" id="z-quote-0" role="tabpanel" aria-labelledby="z-quote-tab-0" aria-hidden="false" data-quote="0">
+              <blockquote class="z-quote z-quote-motto">西郊有密林，<br>助君出重围。</blockquote>
+            </div>
+            <div class="z-quote-slide" id="z-quote-1" role="tabpanel" aria-labelledby="z-quote-tab-1" aria-hidden="true" data-quote="1">
+              <blockquote class="z-quote z-quote-stairs" lang="zh-Hant">以我之身軀為階梯<br>以我之身軀為樊籬<br>陌生與敵意 其中凝聚<br>千座山峰化水泥</blockquote>
+            </div>
+            <div class="z-quote-slide" id="z-quote-2" role="tabpanel" aria-labelledby="z-quote-tab-2" aria-hidden="true" data-quote="2">
+              <blockquote class="z-quote z-quote-core">莲瓣入水而不苦根茎，<br><span>勿执着。</span></blockquote>
+            </div>
+            <div class="z-quote-slide" id="z-quote-3" role="tabpanel" aria-labelledby="z-quote-tab-3" aria-hidden="true" data-quote="3">
+              <blockquote class="z-quote z-quote-sea" lang="zh-Hant">是誰來自山川湖海<br>卻囿於晝夜, 廚房與愛</blockquote>
+            </div>
+            <div class="z-quote-slide" id="z-quote-4" role="tabpanel" aria-labelledby="z-quote-tab-4" aria-hidden="true" data-quote="4">
+              <blockquote class="z-quote z-quote-stray" lang="ja">迷子でもいい、<br>迷子でも進め。</blockquote>
+            </div>
+          </div>
+          <div class="z-quote-controls">
+            <div class="z-quote-tabs" role="tablist" aria-label="切换引文">
+              <button class="z-quote-tab is-active" type="button" role="tab" id="z-quote-tab-0" aria-controls="z-quote-0" aria-selected="true" aria-label="第 1 段引文：西郊有密林，助君出重围。" tabindex="0" data-target="0">01</button>
+              <button class="z-quote-tab" type="button" role="tab" id="z-quote-tab-1" aria-controls="z-quote-1" aria-selected="false" aria-label="第 2 段引文：以我之身軀為階梯，以我之身軀為樊籬，陌生與敵意，其中凝聚，千座山峰化水泥。" tabindex="-1" data-target="1">02</button>
+              <button class="z-quote-tab" type="button" role="tab" id="z-quote-tab-2" aria-controls="z-quote-2" aria-selected="false" aria-label="第 3 段引文：莲瓣入水而不苦根茎，勿执着。" tabindex="-1" data-target="2">03</button>
+              <button class="z-quote-tab" type="button" role="tab" id="z-quote-tab-3" aria-controls="z-quote-3" aria-selected="false" aria-label="第 4 段引文：是誰來自山川湖海，卻囿於晝夜, 廚房與愛。" tabindex="-1" data-target="3">04</button>
+              <button class="z-quote-tab" type="button" role="tab" id="z-quote-tab-4" aria-controls="z-quote-4" aria-selected="false" aria-label="第 5 段引文：迷子でもいい、迷子でも進め。" tabindex="-1" data-target="4">05</button>
+            </div>
+            <div class="z-quote-meta">
+              <span class="z-quote-counter" aria-hidden="true"><b id="zQuoteCurrent">01</b><span>/ 05</span></span>
+              <button class="z-quote-pause" id="zQuotePause" type="button" aria-pressed="false">
+                <span class="pause-icon" aria-hidden="true"></span><span class="z-quote-pause-label">暂停</span>
+              </button>
+            </div>
+          </div>
+          <div class="z-quote-progress is-running" id="zQuoteProgressWrap" aria-hidden="true"><span></span></div>
         </div>
       </div>
     </section>

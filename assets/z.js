@@ -126,4 +126,118 @@
       }
     });
   }
+
+  /* ---------------------------------------------------------------------
+     3. 生平 · 五段引文的自动轮播（与主站「两句信条」同一套节奏）
+     --------------------------------------------------------------------- */
+  var quoteRotator = document.getElementById("quoteRotator");
+
+  if (quoteRotator) {
+    var quoteSlides = toArray(quoteRotator.querySelectorAll(".z-quote-slide"));
+    var quoteTabs = toArray(quoteRotator.querySelectorAll(".z-quote-tab"));
+    var quoteCurrent = document.getElementById("zQuoteCurrent");
+    var quotePause = document.getElementById("zQuotePause");
+    var quoteProgressWrap = document.getElementById("zQuoteProgressWrap");
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var quoteIndex = 0;
+    var quotePaused = reduceMotion.matches;
+    var quoteTimer = null;
+    var QUOTE_DURATION = 5800;
+
+    function quoteUpdatePauseUi() {
+      if (!quotePause) return;
+      quotePause.setAttribute("aria-pressed", quotePaused ? "true" : "false");
+      var label = quotePause.querySelector(".z-quote-pause-label");
+      if (label) label.textContent = quotePaused ? "继续" : "暂停";
+      if (reduceMotion.matches) {
+        quotePause.hidden = true;
+        if (quoteProgressWrap) quoteProgressWrap.hidden = true;
+      }
+    }
+
+    function quoteRestartProgress() {
+      if (!quoteProgressWrap) return;
+      if (reduceMotion.matches) {
+        quoteProgressWrap.hidden = true;
+        return;
+      }
+      quoteProgressWrap.hidden = false;
+      quoteProgressWrap.classList.remove("is-running", "is-paused");
+      void quoteProgressWrap.offsetWidth;
+      quoteProgressWrap.classList.add("is-running");
+      if (quotePaused) quoteProgressWrap.classList.add("is-paused");
+    }
+
+    function quoteSchedule() {
+      window.clearTimeout(quoteTimer);
+      if (quotePaused) return;
+      quoteTimer = window.setTimeout(function () {
+        quoteGo((quoteIndex + 1) % quoteSlides.length);
+      }, QUOTE_DURATION);
+    }
+
+    function quoteGo(nextIndex) {
+      if (!quoteSlides.length) return;
+      quoteIndex = (nextIndex + quoteSlides.length) % quoteSlides.length;
+      quoteRotator.setAttribute("data-active", String(quoteIndex));
+      quoteSlides.forEach(function (slide, index) {
+        var active = index === quoteIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+      quoteTabs.forEach(function (tab, index) {
+        var active = index === quoteIndex;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      if (quoteCurrent) quoteCurrent.textContent = pad2(quoteIndex + 1);
+      quoteRestartProgress();
+      quoteSchedule();
+    }
+
+    quoteTabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        quoteGo(index);
+      });
+      tab.addEventListener("keydown", function (event) {
+        var next = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % quoteTabs.length;
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + quoteTabs.length) % quoteTabs.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = quoteTabs.length - 1;
+        if (next !== null) {
+          event.preventDefault();
+          quoteGo(next);
+          quoteTabs[next].focus();
+        }
+      });
+    });
+
+    if (quotePause) {
+      quotePause.addEventListener("click", function () {
+        if (reduceMotion.matches) return;
+        quotePaused = !quotePaused;
+        quoteUpdatePauseUi();
+        if (quotePaused) {
+          window.clearTimeout(quoteTimer);
+          if (quoteProgressWrap) quoteProgressWrap.classList.add("is-paused");
+        } else {
+          quoteRestartProgress();
+          quoteSchedule();
+        }
+      });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        window.clearTimeout(quoteTimer);
+      } else if (!quotePaused) {
+        quoteSchedule();
+      }
+    });
+
+    quoteUpdatePauseUi();
+    quoteGo(0);
+  }
 })();
